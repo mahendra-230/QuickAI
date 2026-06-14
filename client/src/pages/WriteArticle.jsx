@@ -20,9 +20,9 @@ const WriteArticle = () => {
   ]
 
   const [selectedLength, setSelectedLength] = useState(articleLength[0])
-  const [input, setInput] = useState(' ')
+  const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
-  const [content, setContent] = useState(' ')
+  const [content, setContent] = useState('')
 
   const {getToken}=useAuth()
 
@@ -30,9 +30,10 @@ const WriteArticle = () => {
     e.preventDefault();
     try{
       setLoading(true)
-      const prompt=` Write a detailed, SEO-friendly blog article on the topic "${input}"in ${selectedLength.length}.`
+      const topic = input.trim();
+      const length = selectedLength.length;
 
-      const {data}=await axios.post('/api/ai/generate-article', {prompt, length: selectedLength.length},{
+      const {data}=await axios.post('/api/ai/generate-article', {topic, length},{
         headers: {
           Authorization: `Bearer ${await getToken()}`
         }

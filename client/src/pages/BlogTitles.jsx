@@ -12,18 +12,17 @@ const BlogTitles = () => {
 
   
     const [selectedCategory, setSelectedCategory] = useState('General')
-    const [input, setInput] = useState(' ')
-    const [loading, setLoading] = useState(false)
-    const [content, setContent] = useState(' ')
-
+  const [input, setInput] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [content, setContent] = useState('')
   const {getToken}=useAuth()
   
     const onSubmitHandler = async (e) =>{
       e.preventDefault();
       try{
         setLoading(true)
-        const prompt=` Generate 5 catchy and SEO-friendly blog titles on the topic "${input}" in the category of ${selectedCategory}.`
-        const {data}=await axios.post('/api/ai/generate-blog-title', {prompt},{
+        const topic = input.trim();
+        const {data}=await axios.post('/api/ai/generate-blog-title', {topic, category: selectedCategory},{
           headers: {
             Authorization: `Bearer ${await getToken()}`
           }
